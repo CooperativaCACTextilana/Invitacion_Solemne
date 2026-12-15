@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación 53.º Aniversario | Cooperativa Textilana</title>
+  <style>
+    :root {
+      --bg-cream: #f6f1e7;
+      --card-paper: #fcfaf5;
+      --green-dark: #154223;
+      --green-mid: #236337;
+      --green-light: #e7f0ea;
+      --gold: #c69b53;
+      --gold-light: #dfbe82;
+      --text-dark: #252824;
+      --text-muted: #5a6058;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #ebe3d3 0%, #dcd1bd 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 36px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--card-paper);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(21, 66, 35, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .inner-frame {
+      margin: 8px;
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f4ea 100%);
+    }
+
+    /* Header Institucional con Logo Oficial */
+    .header {
+      background-color: #000000;
+      padding: 16px 18px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Cuerpo Principal */
+    .body-section {
+      padding: 24px 22px 20px;
+      text-align: center;
+    }
+
+    .tag-inv {
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .event-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+    }
+
+    .anniversary-pill {
+      display: inline-block;
+      margin: 10px 0 18px;
+      padding: 5px 18px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: #8c6626;
+      letter-spacing: 1.5px;
+    }
+
+    .formal-text {
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .formal-text strong {
+      color: var(--green-dark);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--gold);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 65px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Detalles Fecha, Hora y Lugar */
+    .details-box {
+      background: #ffffff;
+      border: 1px solid #e4dac8;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ebe3d5;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-row:first-child {
+      padding-top: 0;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+
+    .detail-content {
+      font-size: 0.92rem;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      color: var(--green-dark);
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Mapa Embebido Responsivo */
+    .map-container {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+      background: #eae4d7;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      display: block;
+    }
+
+    /* Botones de Acción */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 8px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #1f7a3d 0%, #15572b 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(21, 87, 43, 0.25);
+    }
+
+    .btn-maps {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1.5px solid var(--gold);
+    }
+
+    .btn-program {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid #c9decb;
+      font-size: 0.9rem;
+    }
+
+    /* Panel RSVP desplegable */
+    .rsvp-panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 4px;
+      text-align: left;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .rsvp-panel.active {
+      display: block;
+    }
+
+    .rsvp-panel label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .rsvp-panel input,
+    .rsvp-panel select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfc5b4;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      background: #fcfaf5;
+    }
+
+    .rsvp-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Orden del Día */
+    .agenda-section {
+      padding: 0 22px 24px;
+    }
+
+    .agenda-card {
+      background: #ffffff;
+      border: 1px solid #e4dac8;
+      border-radius: 12px;
+      padding: 18px 16px;
+      display: none;
+    }
+
+    .agenda-card.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .agenda-title {
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+      color: var(--green-dark);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gold-light);
+    }
+
+    .agenda-list {
+      list-style: none;
+    }
+
+    .agenda-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f2ece1;
+      font-size: 0.9rem;
+    }
+
+    .agenda-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-badge {
+      background: var(--green-dark);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      height: fit-content;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .honor-footer {
+      text-align: center;
+      padding: 14px 20px 22px;
+      border-top: 1px solid #eadfce;
+      background: #f7f1e6;
+    }
+
+    .honor-text {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .slogan-bottom {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="inner-frame">
+      <!-- Encabezado con Logo Oficial -->
+      <header class="header">
+        <img src="data:image/png;base64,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" alt="Cooperativa de Ahorro y Crédito Textilana - Transformando tu futuro" />
+      </header>
+
+      <!-- Cuerpo de la invitación -->
+      <section class="body-section">
+        <div class="tag-inv">Invitación</div>
+        <h1 class="event-title">SESIÓN SOLEMNE</h1>
+        <div class="anniversary-pill">53.º ANIVERSARIO</div>
+
+        <p class="formal-text">
+          El <strong>Consejo de Administración</strong>, el <strong>Consejo de Vigilancia</strong> y la <strong>Gerencia General</strong> de la <strong>Cooperativa de Ahorro y Crédito Textilana</strong> tienen el honor de invitar a usted a la Sesión Solemne por conmemorar nuestros <strong>53 años de solidez, compromiso y servicio</strong>.
+        </p>
+
+        <p class="formal-text">
+          Acompáñenos a celebrar nuestra historia mientras seguimos juntos transformando tu futuro.
+        </p>
+
+        <div class="divider">❖</div>
+
+        <!-- Datos del evento -->
+        <div class="details-box">
+          <div class="detail-row">
+            <div class="detail-icon">📅</div>
+            <div class="detail-content">
+              <span class="detail-label">Fecha</span>
+              Sábado, 19 de diciembre de 2026
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">🕘</div>
+            <div class="detail-content">
+              <span class="detail-label">Hora</span>
+              09:00 AM
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">📍</div>
+            <div class="detail-content">
+              <span class="detail-label">Lugar</span>
+              Instalaciones de Cooperativa Textilana<br />
+              <span style="color: #5a6058; font-size: 0.86rem;">Av. Rafael Sánchez 167 y Zenón Villacís, Ibarra</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa Interactivo Embebido -->
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3792.3366902172297!2d-78.12501712527673!3d0.34498469965164225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e2a3cc63b9cb8a1%3A0x64310d6cb3ba71be!2sAv.%20Rafael%20S%C3%A1nchez%20167%2C%20Ibarra!5e1!3m2!1ses!2sec!4v1797261021495!5m2!1ses!2sec"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Ubicación Cooperativa Textilana - Av. Rafael Sánchez 167, Ibarra">
+          </iframe>
+        </div>
+
+        <!-- Botones Interactivos -->
+        <div class="actions">
+          <button type="button" class="btn btn-whatsapp" onclick="toggleRsvp()">
+            ✅ Confirmar Asistencia por WhatsApp
+          </button>
+
+          <!-- Formulario rápido de confirmación -->
+          <div id="rsvpPanel" class="rsvp-panel">
+            <label for="guestName">Su nombre y apellido:</label>
+            <input type="text" id="guestName" placeholder="Ej. María Fernanda López" />
+
+            <label for="guestStatus">Confirmación:</label>
+            <select id="guestStatus">
+              <option value="Asistiré con mucho gusto">Asistiré con mucho gusto</option>
+              <option value="Asistiré acompañado(a)">Asistiré acompañado(a)</option>
+              <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+            </select>
+
+            <p class="rsvp-note">
+              Se abrirá WhatsApp directo al número oficial (<strong>098 938 4414</strong>) con su respuesta lista para enviar.
+            </p>
+            <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">
+              📲 Enviar Confirmación ahora
+            </button>
+          </div>
+
+          <a
+            class="btn btn-maps"
+            href="https://www.google.com/maps/search/?api=1&query=0.3449847,-78.1250171"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🧭 Cómo llegar (Abrir en Google Maps)
+          </a>
+
+          <button type="button" class="btn btn-program" onclick="toggleAgenda()">
+            📜 <span id="agendaBtnText">Ocultar Orden del Día</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Orden del Día desplegable -->
+      <section class="agenda-section">
+        <div id="agendaCard" class="agenda-card open">
+          <h2 class="agenda-title">ORDEN DEL DÍA</h2>
+          <ul class="agenda-list">
+            <li class="agenda-item">
+              <span class="step-badge">1er.</span>
+              <div>Bienvenida a cargo de <strong>Tnlga. Edit Chica</strong>, Presidenta CAC Textilana.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">2do.</span>
+              <div>Brindis a cargo de la <strong>Mgst. Ximena Jaramillo</strong>, Gerente de CAC Textilana.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">3er.</span>
+              <div>Lectura de comunicaciones recibidas por aniversario.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">4to.</span>
+              <div>Canto de cumpleaños y corte de pastel.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">5to.</span>
+              <div>Presentación musical.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">6to.</span>
+              <div>Rifa de aniversario.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">7mo.</span>
+              <div>Actividad sorpresa.</div>
+            </li>
+            <li class="agenda-item">
+              <span class="step-badge">8vo.</span>
+              <div>Entrega de recuerdo de aniversario.</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pie de tarjeta -->
+      <footer class="honor-footer">
+        <p class="honor-text">Será un honor contar con su distinguida presencia.</p>
+        <div class="slogan-bottom">Transformando tu futuro</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const WHATSAPP_CONFIRMATION_NUMBER = "593989384414";
+
+    function toggleRsvp() {
+      const panel = document.getElementById("rsvpPanel");
+      panel.classList.toggle("active");
+    }
+
+    function toggleAgenda() {
+      const card = document.getElementById("agendaCard");
+      const btnText = document.getElementById("agendaBtnText");
+      card.classList.toggle("open");
+      btnText.textContent = card.classList.contains("open")
+        ? "Ocultar Orden del Día"
+        : "Ver Orden del Día";
+    }
+
+    function sendWhatsApp() {
+      const nameInput = document.getElementById("guestName").value.trim();
+      const statusInput = document.getElementById("guestStatus").value;
+      const guestName = nameInput ? nameInput : "Invitado(a)";
+
+      const message =
+        `Hola, Cooperativa Textilana. Soy *${guestName}* y confirmo sobre la Sesión Solemne del 53.º Aniversario (Sábado 19 de diciembre de 2026): *${statusInput}*.`;
+
+      const url = `https://wa.me/${WHATSAPP_CONFIRMATION_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
